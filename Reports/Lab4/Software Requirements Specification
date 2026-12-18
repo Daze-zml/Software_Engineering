@@ -1,1 +1,236 @@
 
+# Software Requirements Specification
+## Function Table Calculator
+
+**Project:** Function Table Calculator  
+**Individual Variant:** 8  
+**Programming Language:** C++  
+**Application Type:** Console Application  
+**Document Version:** 1.0
+
+# 1. Purpose
+
+## 1.1 Purpose
+
+The purpose of this document is to define the requirements for the Function Table Calculator application.
+
+The application is designed to calculate the values of a mathematical function over a specified interval, display the results in a table and save them to a text file.
+
+This document describes the system's functionality, interfaces, limitations and operating environment.
+
+## 1.2 Definitions and Abbreviations
+
+| Term | Description |
+|---|---|
+| SRS | Software Requirements Specification |
+| Function | A mathematical expression used for calculations |
+| Interval | The range of x values from a to b |
+| Step (h) | The increment between consecutive x values |
+| Parameters | Values a, b, h and n used in calculations |
+| Variant 8 | The individual mathematical assignment implemented by the application |
+
+## 1.3 References
+
+- Software Engineering Laboratory Manual, Laboratory Work 4: Creating of Software Requirement Specification.
+- Individual Assignment, Variant 8.
+- Previous project materials and requirements.
+
+## 1.4 System Overview
+
+Function Table Calculator is a standalone console application developed in C++.
+
+The system allows users to enter calculation parameters manually or load them from a text file. It calculates the function values according to the assigned mathematical formulas, displays the results in a table and allows the results to be saved.
+
+# 2. Overall Description
+
+## 2.1 Product Perspective
+
+The application is an independent software product. It does not require a connection to external systems, online services or databases.
+
+All interaction takes place through a console interface. Input and output files are used for storing parameters and calculation results.
+
+## 2.2 User Interfaces
+
+The application provides a text-based menu with the following options:
+
+1. Enter parameters from the keyboard.
+2. Load parameters from input.txt.
+3. Calculate and display the function table.
+4. Save the last calculated table to results.txt.
+5. Display help information and mathematical formulas.
+0. Exit the application.
+
+The user selects an operation by entering its corresponding number.
+
+## 2.3 Hardware Interfaces
+
+The application runs on a personal computer.
+
+No special hardware devices are required. A keyboard and display are sufficient for interaction with the program.
+
+## 2.4 Software Interfaces
+
+The application uses standard C++ libraries and interacts with the file system.
+
+The following text files are used:
+
+| File | Purpose |
+|---|---|
+| input.txt | Stores the input parameters a, b, h and n. |
+| results.txt | Stores the calculated function table and its parameters. |
+
+The application does not communicate with external software systems.
+
+## 2.5 Communication Interfaces
+
+The application does not require network access or communication with external services. All operations are performed locally.
+
+## 2.6 Memory Constraints
+
+The program stores calculation results in memory before displaying or saving them.
+
+To prevent excessive processing and memory usage, the number of generated table rows is limited to 100,000.
+
+## 2.7 Design Constraints
+
+The application must be implemented in C++ using standard libraries.
+
+The program must provide a console-based interface and use the mathematical formulas specified for Individual Variant 8.
+
+The input and output file names are predefined as input.txt and results.txt.
+
+## 2.8 Product Functions
+
+The main functions of the application are:
+
+- Manual entry of calculation parameters.
+- Loading parameters from a text file.
+- Validation of input data.
+- Calculation of function values over the specified interval.
+- Displaying the results in a formatted table.
+- Indicating invalid or undefined calculation results.
+- Saving the calculated table to a text file.
+- Displaying help information.
+- Exiting the application.
+
+## 2.9 User Characteristics
+
+The intended users are people who need to calculate and view mathematical function values.
+
+Users should have basic computer skills and be able to work with a command-line interface.
+
+No advanced programming knowledge is required to use the application.
+
+## 2.10 Constraints, Assumptions and Dependencies
+
+The application operates under the following conditions:
+
+- The step h must be greater than zero.
+- The starting value a must not exceed the ending value b.
+- The parameter n must be at least 6.
+- All numerical parameters must be valid finite numbers.
+- The number of generated table rows must not exceed 100,000.
+- The input file must contain the required parameters in the correct order.
+- The application requires a compatible C++ environment.
+
+# 3. Specific Requirements
+
+## 3.1 External Interface Requirements
+
+### 3.1.1 User Interface
+
+The system shall provide a console menu that allows users to select available operations.
+
+The system shall display prompts, calculation results and error messages in the console.
+
+### 3.1.2 File Interface
+
+The system shall read input parameters from input.txt.
+
+The system shall save calculation results to results.txt.
+
+The system shall notify the user if a file cannot be opened or processed.
+
+## 3.2 Functional Requirements
+
+| ID | Requirement |
+|---|---|
+| FR-01 | The system shall allow the user to enter parameters a, b, h and n manually. |
+| FR-02 | The system shall validate the entered parameters before accepting them. |
+| FR-03 | The system shall allow the user to load parameters from input.txt. |
+| FR-04 | The system shall calculate function values for all x values in the specified interval using the selected step. |
+| FR-05 | The system shall use the first mathematical expression when x is less than 1. |
+| FR-06 | The system shall use the second mathematical expression when x is greater than or equal to 1. |
+| FR-07 | The system shall display the calculated values in a formatted table. |
+| FR-08 | The system shall indicate invalid or undefined calculation results. |
+| FR-09 | The system shall allow the user to save the last calculated table to results.txt. |
+| FR-10 | The system shall provide help information, including formulas and input rules. |
+| FR-11 | The system shall allow the user to exit the application. |
+
+## 3.3 Mathematical Requirements
+
+The application implements the mathematical function assigned to Individual Variant 8.
+
+For x < 1:
+
+`y = PRODUCT(i = 2 to n-3) [(x^2 + 2*x) / i]`
+
+For x >= 1:
+
+`y = 6/x + SUM(j = 2 to n-4) PRODUCT(i = 0 to n) [x - (i*j)/(i+j) - 7]`
+
+The function is calculated according to the corresponding condition for each x value.
+
+The values of x are generated starting from a, increasing by h, while they remain within the specified interval ending at b.
+
+## 3.4 Performance Requirements
+
+The application shall perform calculations for the specified interval and display the results without unnecessary delays.
+
+The number of generated table rows shall not exceed 100,000.
+
+The application shall detect non-finite calculation results and indicate them as invalid instead of displaying them as normal numerical results.
+
+## 3.5 Logical Database Requirements
+
+The application does not use a database.
+
+All input parameters and calculation results are handled through local text files and program memory.
+
+## 3.6 Software System Attributes
+
+| Attribute | Requirement |
+|---|---|
+| Reliability | The system shall handle invalid input, file errors and calculation errors without terminating unexpectedly during normal operation. |
+| Availability | The application shall be available whenever it is launched in a compatible environment. |
+| Security | The application shall not require personal information or access to external services. |
+| Maintainability | The source code shall be organized into separate functions to simplify maintenance and modification. |
+| Portability | The application shall use standard C++ libraries to support compilation in compatible C++ environments. |
+
+## 3.7 Environment Characteristics
+
+### Hardware
+
+- Personal computer.
+- Keyboard.
+- Display.
+
+### Software
+
+- Compatible operating system.
+- C++ compiler.
+- Standard C++ runtime environment.
+
+### Peripherals
+
+No additional peripheral devices are required.
+
+### Site Adaptation Requirements
+
+The application does not require special installation-site adaptation. It operates locally and requires access to the directory containing its input and output files.
+
+# 4. Conclusion
+
+This Software Requirements Specification defines the main requirements and limitations of the Function Table Calculator application.
+
+It describes the system's purpose, interfaces, functionality, mathematical operations and operating environment. These requirements serve as the basis for the development and evaluation of the application.

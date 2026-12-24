@@ -89,7 +89,7 @@ The application does not require network access or communication with external s
 
 The program stores calculation results in memory before displaying or saving them.
 
-To prevent excessive processing and memory usage, the number of generated table rows is limited to 100,000.
+To prevent excessive processing and memory usage, the number of generated table rows is limited to 100,001.
 
 ## 2.7 Design Constraints
 
@@ -129,7 +129,7 @@ The application operates under the following conditions:
 - The starting value a must not exceed the ending value b.
 - The parameter n must be at least 6.
 - All numerical parameters must be valid finite numbers.
-- The number of generated table rows must not exceed 100,000.
+- The number of generated table rows must not exceed 100,001.
 - The input file must contain the required parameters in the correct order.
 - The application requires a compatible C++ environment.
 
@@ -187,7 +187,7 @@ The values of x are generated starting from a, increasing by h, while they remai
 
 The application shall perform calculations for the specified interval and display the results without unnecessary delays.
 
-The number of generated table rows shall not exceed 100,000.
+The number of generated table rows shall not exceed 100,001.
 
 The application shall detect non-finite calculation results and indicate them as invalid instead of displaying them as normal numerical results.
 

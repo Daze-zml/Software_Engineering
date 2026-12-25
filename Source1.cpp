@@ -7,6 +7,7 @@
 #include <limits>
 #include <cmath>
 #include <clocale>
+#include <stdexcept>
 
 using namespace std;
 
@@ -87,39 +88,77 @@ bool validate(const Parameters& p, string& error) {
 // x < 1: y = product(i=2..n-3) ((x*x + 2*x) / i)
 // x >= 1: y = 6/x + sum(j=2..n-4) product(i=0..n) (x - (i*j)/(i+j) - 7)
 double calculateFunction(double x, int n) {
-    if (x < 1.0) {
-        double y = 1.0;
-        for (int i = 2; i <= n - 3; ++i) {
-            y *= (x * x + 2.0 * x) / i;
-        }
-        return y;
+    if (!isfinite(x)) {
+        throw invalid_argument("x must be a finite number.");
+    }
+    if (n < 6) {
+        throw invalid_argument("Parameter n must be at least 6.");
     }
 
-    double y = 6.0 / x;
-    for (int j = 2; j <= n - 4; ++j) {
-        double product = 1.0;
-        for (int i = 0; i <= n; ++i) {
-            const double denominator = static_cast<double>(i + j);
-            product *= x - (static_cast<double>(i) * j) / denominator - 7.0;
-            if (!isfinite(product)) return product;
+    double y = 0.0;
+
+    if (x < 1.0) {
+        y = 1.0;
+        for (int i = 2; i <= n - 3; ++i) {
+            y *= (x * x + 2.0 * x) / i;
+            if (!isfinite(y)) {
+                throw overflow_error("Calculation overflow.");
+            }
         }
-        y += product;
-        if (!isfinite(y)) return y;
     }
+    else {
+        y = 6.0 / x;
+        for (int j = 2; j <= n - 4; ++j) {
+            double product = 1.0;
+            for (int i = 0; i <= n; ++i) {
+                double denominator = static_cast<double>(i + j);
+                product *= x -
+                    (static_cast<double>(i) * j) / denominator - 7.0;
+
+                if (!isfinite(product)) {
+                    throw overflow_error("Calculation overflow.");
+                }
+            }
+            y += product;
+            if (!isfinite(y)) {
+                throw overflow_error("Calculation overflow.");
+            }
+        }
+    }
+
     return y;
 }
 
 vector<Result> calculateTable(const Parameters& p) {
+    string error;
+
+    if (!validate(p, error)) {
+        throw invalid_argument(error);
+    }
+
     vector<Result> rows;
-    const long long count = static_cast<long long>(floor((p.b - p.a) / p.h + 1e-10)) + 1;
+
+    const long long count =
+        static_cast<long long>(floor((p.b - p.a) / p.h + 1e-10)) + 1;
+
     rows.reserve(static_cast<size_t>(count));
+
     for (long long k = 0; k < count; ++k) {
         double x = p.a + static_cast<double>(k) * p.h;
-        if (x > p.b + fabs(p.h) * 1e-9) break;
-        double y = calculateFunction(x, p.n);
-        bool valid = isfinite(y);
-        rows.push_back({x, y, valid, valid ? "OK" : "Overflow / undefined"});
+
+        if (x > p.b + fabs(p.h) * 1e-9) {
+            break;
+        }
+
+        try {
+            double y = calculateFunction(x, p.n);
+            rows.push_back({ x, y, true, "OK" });
+        }
+        catch (const overflow_error& e) {
+            rows.push_back({ x, 0.0, false, e.what() });
+        }
     }
+
     return rows;
 }
 
@@ -210,6 +249,7 @@ void helpScreen() {
     pauseScreen();
 }
 
+#ifndef UNIT_TEST
 int main() {
     setlocale(LC_ALL, "");
     Parameters parameters;
@@ -288,3 +328,4 @@ int main() {
     }
     return 0;
 }
+#endif

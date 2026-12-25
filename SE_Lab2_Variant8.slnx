@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="../FunctionTableTest/FunctionTableTest.vcxproj" />
   <Project Path="SE_Lab2_Variant8.vcxproj" Id="c7919c78-064d-42aa-ad84-546fabfe03e1" />
 </Solution>
